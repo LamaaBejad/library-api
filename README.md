@@ -3,6 +3,7 @@
 A library management REST API built with **Java 21 and Spring Boot**, featuring user accounts, per-user borrowing, and **AI-generated book summaries** powered by Google Gemini. Deployed on **AWS EC2** with HTTPS.
 
 **🔗 Live demo:** https://smart-library.duckdns.org
+**📖 API docs (Swagger UI):** https://smart-library.duckdns.org/swagger-ui.html
 *(Demo only. Please avoid using a real password.)*
 
 ![The Library](docs/library-ai.png)
@@ -24,7 +25,7 @@ Java 21 · Spring Boot · Spring Security · Spring Data JPA · H2 · springdoc-
 
 ## 🔌 API endpoints
 
-Interactive docs: run the app and open `/swagger-ui.html` (raw spec at `/v3/api-docs`).
+Interactive docs: [Swagger UI](https://smart-library.duckdns.org/swagger-ui.html) (locally: `/swagger-ui.html`, raw spec at `/v3/api-docs`).
 
 | Method | Endpoint | Description | Auth |
 |--------|----------|-------------|------|
@@ -105,7 +106,7 @@ export GEMINI_API_KEY="your-key"
 ./mvnw spring-boot:run
 ```
 
-Then open http://localhost:8080
+Then open http://localhost:8080 (Swagger UI at http://localhost:8080/swagger-ui.html)
 
 ## 🔭 What I'd improve
 
