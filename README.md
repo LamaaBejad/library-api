@@ -15,12 +15,16 @@ A library management REST API built with **Java 21 and Spring Boot**, featuring 
 - AI summaries for any book using the Gemini API
 - Simple web page served by the same Spring Boot app
 - Persistent storage with JPA and an H2 file database
+- Interactive API documentation with Swagger UI (OpenAPI)
+- Unit tests with JUnit 5 and Mockito for the borrowing logic
 
 ## 🛠 Tech stack
 
-Java 21 · Spring Boot · Spring Security · Spring Data JPA · H2 · Google Gemini API · HTML/CSS/JavaScript · Maven · AWS EC2 · Caddy (reverse proxy, automatic HTTPS) · DuckDNS
+Java 21 · Spring Boot · Spring Security · Spring Data JPA · H2 · springdoc-openapi (Swagger UI) · JUnit 5 · Mockito · Google Gemini API · HTML/CSS/JavaScript · Maven · AWS EC2 · Caddy (reverse proxy, automatic HTTPS) · DuckDNS
 
 ## 🔌 API endpoints
+
+Interactive docs: run the app and open `/swagger-ui.html` (raw spec at `/v3/api-docs`).
 
 | Method | Endpoint | Description | Auth |
 |--------|----------|-------------|------|
@@ -74,6 +78,17 @@ curl -X POST https://smart-library.duckdns.org/register \
 
 ![Database](docs/database.png)
 
+## 🧪 Tests
+
+12 unit tests (JUnit 5 + Mockito) cover:
+
+- Borrow and return rules in `Library` (book not found, already borrowed, not borrowed, returned by a different user)
+- Login checks and delegation in `BookController`
+
+```bash
+./mvnw test
+```
+
 ## ☁️ Deployment
 
 - Hosted on an **AWS EC2** instance (Amazon Linux 2023) with an Elastic IP
@@ -95,7 +110,7 @@ Then open http://localhost:8080
 ## 🔭 What I'd improve
 
 - Move from H2 to PostgreSQL
-- Add unit and integration tests
+- Add integration tests
 - Run the app as a managed service and add CI/CD
 - Containerize with Docker
 
@@ -107,6 +122,7 @@ Then open http://localhost:8080
 - [x] Deployed on AWS EC2
 - [x] Domain name (DuckDNS)
 - [x] HTTPS (Caddy + Let's Encrypt)
+- [x] Unit tests (JUnit 5, Mockito)
+- [x] API docs (Swagger UI)
 - [ ] PostgreSQL
-- [ ] Unit tests
 - [ ] Docker
